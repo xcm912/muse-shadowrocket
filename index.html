@@ -214,8 +214,353 @@ const RULES = [
     doc: "YouTube-adblock.md",
     keywords: "youtube 油管 贴片 shorts google 广告",
     clients: { shadowrocket: RAW + "YouTube-adblock.sgmodule" }
+  },
+{
+  "name": "去广告（启动页融合）",
+  "badge": "去",
+  "color": "linear-gradient(145deg,#00c41f,#007a14)",
+  "btn": "linear-gradient(145deg,#00c41f,#007a14)",
+  "desc": "APP 启动页去广告融合版，覆盖大量 App 开屏广告接口与广告域名（约 2000 行）。三档去广告选一档装即可，不要叠加。",
+  "tags": [
+    "去广告",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "startingad app 开屏 ddgksf2013",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/startingad.module",
+    "loon": "https://yfamilys.com/plugin/startingad.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/startingad.conf",
+    "surge": "https://yfamilys.com/module/startingad.sgmodule",
+    "stash": "https://yfamilys.com/stoverride/startingad.stoverride"
   }
+},
+{
+  "name": "去广告 mix",
+  "badge": "混",
+  "color": "linear-gradient(145deg,#00b8a9,#007a70)",
+  "btn": "linear-gradient(145deg,#00b8a9,#007a70)",
+  "desc": "启动页去广告加强版（ultra），拦截面比融合版更大。三档选一档，装了这档就别再装融合版。",
+  "tags": [
+    "去广告",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "adultra mix ultra 开屏",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/adultra.module",
+    "loon": "https://yfamilys.com/plugin/adultra.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/adultra.conf",
+    "surge": "https://yfamilys.com/module/adultra.sgmodule",
+    "stash": "https://yfamilys.com/stoverride/adultra.stoverride"
+  }
+},
+{
+  "name": "去广告 mix+",
+  "badge": "强",
+  "color": "linear-gradient(145deg,#f59e0b,#b45309)",
+  "btn": "linear-gradient(145deg,#f59e0b,#b45309)",
+  "desc": "最强档（ultra+，约 1.1 万行、MITM 域名表巨大），拦截最全但性能与误杀风险最高，慎装。三档选一档。",
+  "tags": [
+    "去广告",
+    "精选",
+    "慎装"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "adultraplus mix+ ultra+ 开屏",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/adultraplus.module",
+    "loon": "https://yfamilys.com/plugin/adultraplus.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/adultraplus.conf",
+    "surge": "https://yfamilys.com/module/adultraplus.sgmodule",
+    "stash": "https://yfamilys.com/stoverride/adultraplus.stoverride"
+  }
+},
+{
+  "name": "哔哩哔哩去广告",
+  "badge": "哔",
+  "color": "linear-gradient(145deg,#fb7299,#d94f7a)",
+  "btn": "linear-gradient(145deg,#fb7299,#d94f7a)",
+  "desc": "B站去广告，附带 1080P/4K 画质相关脚本，不纯是去广告。",
+  "tags": [
+    "去广告",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "bilibili biliad b站 哔哩",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/biliad.module",
+    "loon": "https://yfamilys.com/plugin/biliad.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/biliad.conf",
+    "surge": "https://yfamilys.com/module/biliad.module",
+    "stash": "https://yfamilys.com/stoverride/biliad.stoverride"
+  }
+},
+{
+  "name": "微博去广告",
+  "badge": "微",
+  "color": "linear-gradient(145deg,#e6162d,#a80f20)",
+  "btn": "linear-gradient(145deg,#e6162d,#a80f20)",
+  "desc": "微博 App 去广告。",
+  "tags": [
+    "去广告",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "weibo weiboad 微博",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/weiboad.module",
+    "loon": "https://yfamilys.com/plugin/weiboad.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/weiboad.conf",
+    "surge": "https://yfamilys.com/module/weiboad.module",
+    "stash": "https://yfamilys.com/stoverride/weiboad.stoverride"
+  }
+},
+{
+  "name": "微信公众号去广告",
+  "badge": "信",
+  "color": "linear-gradient(145deg,#07c160,#059a4c)",
+  "btn": "linear-gradient(145deg,#07c160,#059a4c)",
+  "desc": "微信公众号文章页去广告。",
+  "tags": [
+    "去广告",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "wechat wechatad 微信 公众号",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/wechatad.module",
+    "loon": "https://yfamilys.com/plugin/wechatad.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/wechatad.conf",
+    "surge": "https://yfamilys.com/module/wechatad.module",
+    "stash": "https://yfamilys.com/stoverride/wechatad.stoverride"
+  }
+},
+{
+  "name": "喜马拉雅去广告",
+  "badge": "喜",
+  "color": "linear-gradient(145deg,#f86442,#d9481f)",
+  "btn": "linear-gradient(145deg,#f86442,#d9481f)",
+  "desc": "喜马拉雅 App 去广告，MITM 用通配域名，范围较宽。",
+  "tags": [
+    "去广告",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "xmlyad 喜马拉雅 ximalaya",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/xmlyad.module",
+    "loon": "https://yfamilys.com/plugin/xmlyad.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/xmlyad.conf",
+    "surge": "https://yfamilys.com/module/xmlyad.module",
+    "stash": "https://yfamilys.com/stoverride/xmlyad.stoverride"
+  }
+},
+{
+  "name": "京东历史价格",
+  "badge": "价",
+  "color": "linear-gradient(145deg,#e1251b,#a81510)",
+  "btn": "linear-gradient(145deg,#e1251b,#a81510)",
+  "desc": "京东商品页展开查看历史价格走势。格式可疑（脚本定义换行），待真机验证能否导入。",
+  "tags": [
+    "工具",
+    "精选",
+    "待验证"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "historyprice 京东 历史价格 比价",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/HistoryPrice.sgmodule",
+    "loon": "https://yfamilys.com/plugin/Price.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/Price.conf",
+    "surge": "https://yfamilys.com/module/HistoryPrice.sgmodule",
+    "stash": "https://yfamilys.com/stoverride/HistoryPrice.stoverride"
+  }
+},
+{
+  "name": "奈飞双字幕+评分",
+  "badge": "N",
+  "color": "linear-gradient(145deg,#e50914,#8f060d)",
+  "btn": "linear-gradient(145deg,#e50914,#8f060d)",
+  "desc": "Netflix 双字幕与豆瓣评分显示。格式可疑（脚本定义换行），待真机验证。",
+  "tags": [
+    "工具",
+    "精选",
+    "待验证"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "netflix rating 奈飞 双字幕 评分",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/netflix_rating.sgmodule",
+    "loon": "https://yfamilys.com/plugin/Ratings.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/Ratings.conf",
+    "surge": "https://yfamilys.com/module/netflix_rating.sgmodule",
+    "stash": "https://yfamilys.com/stoverride/netflix_rating.stoverride"
+  }
+},
+{
+  "name": "多重搜索",
+  "badge": "搜",
+  "color": "linear-gradient(145deg,#4da3ff,#1c5cb8)",
+  "btn": "linear-gradient(145deg,#4da3ff,#1c5cb8)",
+  "desc": "Google 搜索关键词多重跳转，纯 302 重写无脚本。",
+  "tags": [
+    "工具",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "multisearch 多重搜索 google",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/multisearch.module",
+    "loon": "https://yfamilys.com/plugin/multisearch.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/multisearch.conf",
+    "surge": "https://yfamilys.com/module/multisearch.module",
+    "stash": "https://yfamilys.com/stoverride/multisearch.stoverride"
+  }
+},
+{
+  "name": "Sub-Store 订阅管理",
+  "badge": "S",
+  "color": "linear-gradient(145deg,#8b5cf6,#6d28d9)",
+  "btn": "linear-gradient(145deg,#8b5cf6,#6d28d9)",
+  "desc": "订阅节点过滤/整合/修改/同步工具（Peng-YM）。格式可疑，待真机验证；无 Loon/QX 版。",
+  "tags": [
+    "工具",
+    "精选",
+    "待验证"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "substore sub-store 订阅",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/substore.sgmodule",
+    "surge": "https://yfamilys.com/module/substore.sgmodule",
+    "stash": "https://yfamilys.com/stoverride/substore.stoverride"
+  }
+},
+{
+  "name": "油价提醒",
+  "badge": "油",
+  "color": "linear-gradient(145deg,#f59e0b,#92400e)",
+  "btn": "linear-gradient(145deg,#f59e0b,#92400e)",
+  "desc": "油价变动定时提醒。需手动填省份参数；文件注明共用公开 apikey，建议自备。无 Loon/QX 版。",
+  "tags": [
+    "工具",
+    "精选",
+    "需配置"
+  ],
+  "mitm": false,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "oil 油价 提醒",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/oil.module",
+    "surge": "https://yfamilys.com/module/oil.module",
+    "stash": "https://yfamilys.com/stoverride/oil.stoverride"
+  }
+},
+{
+  "name": "BoxJS",
+  "badge": "B",
+  "color": "linear-gradient(145deg,#334155,#0f172a)",
+  "btn": "linear-gradient(145deg,#334155,#0f172a)",
+  "desc": "脚本数据管理面板（chavyleung），很多签到/工具脚本依赖它。格式可疑，待真机验证；无 Loon/QX 版。",
+  "tags": [
+    "工具",
+    "精选",
+    "待验证"
+  ],
+  "mitm": false,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "boxjs box 面板",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/boxjs.sgmodule",
+    "surge": "https://yfamilys.com/module/boxjs.sgmodule",
+    "stash": "https://yfamilys.com/stoverride/boxjs.stoverride"
+  }
+},
+{
+  "name": "人人视频去广告",
+  "badge": "人",
+  "color": "linear-gradient(145deg,#06b6d4,#0e7490)",
+  "btn": "linear-gradient(145deg,#06b6d4,#0e7490)",
+  "desc": "人人视频/多多视频去广告。",
+  "tags": [
+    "去广告",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "rrsp 人人视频 多多",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/rrsp.module",
+    "loon": "https://yfamilys.com/plugin/rrsp.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/rrsp.conf",
+    "surge": "https://yfamilys.com/module/rrsp.module",
+    "stash": "https://yfamilys.com/stoverride/rrsp.stoverride"
+  }
+},
+{
+  "name": "淘票票评分",
+  "badge": "票",
+  "color": "linear-gradient(145deg,#ff5000,#c23c00)",
+  "btn": "linear-gradient(145deg,#ff5000,#c23c00)",
+  "desc": "支付宝内淘票票显示评分。",
+  "tags": [
+    "工具",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "curated-yfamily.md",
+  "keywords": "tpp 淘票票 评分",
+  "clients": {
+    "shadowrocket": "https://yfamilys.com/module/tpp.module",
+    "loon": "https://yfamilys.com/plugin/tpp.plugin",
+    "quantumultx": "https://yfamilys.com/rewrite/tpp.conf",
+    "surge": "https://yfamilys.com/module/tpp.module",
+    "stash": "https://yfamilys.com/stoverride/tpp.stoverride"
+  }
+}
 ];
+
+/* 五个客户端的一键导入链接格式（2026-12-25 查证） */
+function buildImport(cid, url, name) {
+  const enc = encodeURIComponent(url);
+  switch (cid) {
+    case "shadowrocket": return "shadowrocket://install?module=" + url;
+    case "loon": return "loon://import?plugin=" + enc;
+    case "surge": return "surge:///install-module?url=" + enc;
+    case "stash": return "stash://install-override?url=" + enc;
+    case "quantumultx":
+      return "quantumult-x:///add-resource?remote-resource=" +
+        encodeURIComponent(JSON.stringify({ rewrite_remote: [url + ", tag=" + name] }));
+    default: return url;
+  }
+}
 
 let activeClient = "all";
 const list = document.getElementById("list");
@@ -250,8 +595,7 @@ function card(r) {
   const cid = (activeClient !== "all" && r.clients[activeClient])
     ? activeClient : Object.keys(r.clients)[0];
   const url = r.clients[cid];
-  const client = CLIENTS.find(c => c.id === cid);
-  const importHref = client && client.scheme ? client.scheme + url : url;
+  const importHref = buildImport(cid, url, r.name);
   const el = document.createElement("article");
   el.className = "card";
   el.innerHTML = `
