@@ -1,0 +1,9 @@
+#!name=分流去广告（修复版）
+#!desc=替代已失效的 ConnersHua Advertising 分流，引用 blackmatrix7 官方 Advertising 规则集（RULE-SET+DOMAIN-SET），每日更新。规则总量约29万条，可能误杀，慎装。
+#!author=Lucky（规则源 blackmatrix7）
+#!date=2026-12-25
+#!url=https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/AdvertisingFilter-Surge.sgmodule
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Advertising/Advertising.list,REJECT,update-interval=86400
+DOMAIN-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Advertising/Advertising_Domain.list,REJECT,update-interval=86400

@@ -34,13 +34,19 @@ YoutubeAds 的圈X 版链接已补到页面 YouTube 去广告卡片的 Quantumul
 - 需要 MITM：解密域名约 902 个，范围较宽，装之前确认能接受；客户端里要开启 HTTPS 解密并信任证书。
 - 和 yfamily 精选里的去广告三档（融合 / mix / mix+）是同类产品，**选一类装即可，不要叠加**，叠加只会增加 MITM 范围和误杀概率。
 
-## 失效分流的替代
+## 失效分流的修复（2026-12-25 Jason 要求修复）
 
-懒人配置里死掉的 Advertising 分流，可用 blackmatrix7 官方 Advertising 规则集替代（分流规则不是模块，不能一键导入，需在客户端分流/规则集里手动添加链接并设为 REJECT）：
+已修复：用 blackmatrix7 官方 Advertising 规则集替代死掉的 ConnersHua 分流，做成五客户端可一键导入的模块/覆写，收录在页面「分流去广告（修复版）」卡片：
 
-- Shadowrocket / Loon / Surge：`https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/<客户端>/Advertising/Advertising.list`（客户端名 Shadowrocket、Loon、Surge）
-- Quantumult X：https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Advertising/Advertising.list （文件较大，约 12MB）
-- Stash：用 Clash 格式 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Advertising.yaml 做 rule-provider
+- Shadowrocket：本仓库 `modules/AdvertisingFilter.sgmodule`，内含 RULE-SET + DOMAIN-SET 引用上游，每日跟随更新
+- Surge：本仓库 `modules/AdvertisingFilter-Surge.sgmodule`，同上
+- Loon：本仓库 `modules/AdvertisingFilter.plugin`，远程规则引用上游（Loon 版只有 RULE-SET 部分）
+- Stash：本仓库 `modules/AdvertisingFilter.stoverride`，rule-providers 引用上游 Clash 格式
+- Quantumult X：页面一键导入直接添加 filter_remote（force-policy=reject），链接为上游 `rule/QuantumultX/Advertising/Advertising.list`（约 12MB）
+
+注意：上游规则总量约 29 万条（DOMAIN-SUFFIX 约 27 万），拦截强但可能误杀、占内存，作者也提示可能存在部分误拦截。建议先只装 AdvertisingLite 重写版，不够再加这条分流；装了出现某 App 打不开，先停用这条排查。
+
+圈X懒人配置本身的修复方法：把 `[filter_remote]` 里 ConnersHua 那行换成上游 QX 链接、opt-parser 改 false，其余不动。
 
 ## 验证情况
 
