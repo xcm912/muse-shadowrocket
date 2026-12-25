@@ -67,6 +67,7 @@
     grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
   }
   @media (max-width:560px){ .grid{grid-template-columns:1fr} }
+  .card.pinned{border-color:rgba(77,163,255,.55);box-shadow:0 6px 22px rgba(77,163,255,.18)}
   .card{
     background:var(--card);border:1px solid var(--border);border-radius:15px;
     padding:13px 14px;box-shadow:0 6px 18px rgba(0,0,0,.28);
@@ -550,15 +551,17 @@ const RULES = [
   "badge": "净",
   "color": "linear-gradient(145deg,#0ea5e9,#0369a1)",
   "btn": "linear-gradient(145deg,#0ea5e9,#0369a1)",
-  "desc": "圈X懒人配置同款去广告重写，官方五客户端版。纯 URL 重写拦截（约 1229 条）无脚本，MITM 域名约 902 个范围较宽。和去广告三档选一类装，别叠加。",
+  "pin": 2,
+  "desc": "【懒人规则】圈X懒人配置同款去广告重写，官方五客户端版。纯 URL 重写拦截（约 1229 条）无脚本，MITM 域名约 902 个范围较宽。和去广告三档选一类装，别叠加。",
   "tags": [
+    "懒人规则",
     "去广告",
     "精选"
   ],
   "mitm": true,
   "date": "2026-12-25",
   "doc": "AdvertisingLite.md",
-  "keywords": "advertisinglite blackmatrix7 去广告 lite 懒人配置",
+  "keywords": "advertisinglite blackmatrix7 去广告 lite 懒人规则 懒人配置",
   "clients": {
     "shadowrocket": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Shadowrocket/AdvertisingLite/AdvertisingLite.sgmodule",
     "loon": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Loon/AdvertisingLite/AdvertisingLite.plugin",
@@ -572,8 +575,10 @@ const RULES = [
   "badge": "拦",
   "color": "linear-gradient(145deg,#ef4444,#991b1b)",
   "btn": "linear-gradient(145deg,#ef4444,#b91c1c)",
-  "desc": "修复圈X懒人配置里已失效的分流去广告，改引用 blackmatrix7 官方 Advertising 规则集，五客户端版。约29万条域名规则，拦截强但可能误杀、占内存，慎装；与去广告 Lite 搭配效果最全。",
+  "pin": 1,
+  "desc": "【懒人规则】修复圈X懒人配置里已失效的分流去广告，改引用 blackmatrix7 官方 Advertising 规则集，五客户端版。约29万条域名规则，拦截强但可能误杀、占内存，慎装；与去广告 Lite 搭配效果最全。",
   "tags": [
+    "懒人规则",
     "去广告",
     "分流",
     "慎装"
@@ -581,7 +586,7 @@ const RULES = [
   "mitm": false,
   "date": "2026-12-25",
   "doc": "AdvertisingLite.md",
-  "keywords": "advertising filter 分流 去广告 修复 blackmatrix7",
+  "keywords": "advertising filter 分流 去广告 修复 blackmatrix7 懒人规则",
   "qxType": "filter",
   "clients": {
     "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/AdvertisingFilter.sgmodule",
@@ -645,7 +650,7 @@ function card(r) {
   const url = r.clients[cid];
   const importHref = buildImport(cid, url, r.name, r.qxType);
   const el = document.createElement("article");
-  el.className = "card";
+  el.className = "card" + (r.pin ? " pinned" : "");
   el.innerHTML = `
     <div class="top">
       <div class="badge" style="background:${r.color}">${r.badge}</div>
@@ -668,7 +673,7 @@ function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   list.innerHTML = "";
   let visible = 0;
-  RULES.forEach(r => {
+  [...RULES].sort((a, b) => (b.pin || 0) - (a.pin || 0)).forEach(r => {
     if (activeClient !== "all" && !r.clients[activeClient]) return;
     const hay = (r.name + " " + r.desc + " " + r.keywords).toLowerCase();
     if (q && !hay.includes(q)) return;
