@@ -1,0 +1,51 @@
+#!name=YouTube 去广告
+#!desc=拦截 YouTube App 与网页版的贴片广告、信息流广告和广告统计。需开启 HTTPS 解密（MITM）并信任证书；装好后彻底关掉 YouTube App 再打开。核心响应处理脚本引用 Maasea 维护的 youtube.response.js（见说明文档）。
+#!author=Lucky（脚本：Maasea）
+#!date=2026-12-25
+#!url=https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/YouTube-adblock.sgmodule
+
+[Rule]
+# 拒绝 YouTube 的 UDP/QUIC 流量，强制走 TCP 的 HTTPS，
+# 否则请求绕过 MITM 和脚本，广告删不掉（只拦这两个域名，不影响其他 UDP）
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+
+# Google 广告投放域名（YouTube 网页版贴片/横幅广告走这些域名；
+# 同时会影响其他网站和 App 里的 Google 广告，见说明文档）
+DOMAIN-SUFFIX,ads.youtube.com,REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT
+DOMAIN-SUFFIX,pagead2.googlesyndication.com,REJECT
+DOMAIN-SUFFIX,www.googleadservices.com,REJECT
+DOMAIN,adservice.google.com,REJECT
+
+[URL Rewrite]
+# 视频流里的广告请求：带 oad（on-demand ad）参数的 initplayback 等请求直接拒绝
+^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad - reject-img
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad - reject-200
+
+# 去掉视频流请求里的 ctier=L 广告层级参数（302 跳到去掉参数的地址）
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
+
+# 广告统计与追踪上报
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads - reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) - reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-200
+
+# 中插广告信息接口
+^https?:\/\/(www|s)\.youtube\.com\/get_midroll_info - reject-200
+
+[Script]
+# 核心：处理 youtubei 接口响应（首页/搜索/播放页/Shorts 等），
+# 把广告数据从响应里删掉。YouTube App 的接口是二进制 protobuf 格式，
+# 普通 JSON 脚本处理不了，所以引用 Maasea 长期维护的脚本（binary-body-mode）。
+# 参数固定为只去广告：不屏蔽上传/选段/Shorts 按钮，不开字幕翻译和调试。
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"captionLang":"off","blockUpload":false,"blockImmersive":false,"blockShorts":false,"debug":false}"
+
+# 处理视频流初始化请求（initplayback 的 ack 参数，与广告插入相关）
+youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js,argument="{"captionLang":"off"}"
+
+# 处理日志事件请求（广告曝光日志等）
+youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+
+[MITM]
+hostname = %APPEND% -redirector*.googlevideo.com, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com

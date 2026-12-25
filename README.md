@@ -11,6 +11,7 @@ Jason 的小火箭（Shadowrocket）规则仓库，由 Lucky 维护。
 | 规则 | 用途 | 说明文档 | 导入链接 |
 | --- | --- | --- | --- |
 | 豆瓣去广告 | 拦截豆瓣开屏广告接口、信息流广告图片、广告计数域名和第三方广告 SDK | [docs/Douban-adblock.md](docs/Douban-adblock.md) | [Douban-adblock.sgmodule](https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/Douban-adblock.sgmodule) |
+| YouTube 去广告 | 拦截 YouTube App 与网页版贴片广告、信息流广告和广告统计（需 MITM，核心脚本引用 Maasea 维护的 youtube.response.js） | [docs/YouTube-adblock.md](docs/YouTube-adblock.md) | [YouTube-adblock.sgmodule](https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/YouTube-adblock.sgmodule) |
 
 ## 怎么导入小火箭
 
