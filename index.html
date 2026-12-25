@@ -599,7 +599,12 @@ const RULES = [
 ];
 
 /* 五个客户端的一键导入链接格式（2026-12-25 查证） */
+const GH_PROXY = "https://445569.pages.dev/";
+function proxify(url) {
+  return /^https:\/\/(raw\.githubusercontent\.com|github\.com)\//.test(url) ? GH_PROXY + url : url;
+}
 function buildImport(cid, url, name, qxType) {
+  url = proxify(url);
   const enc = encodeURIComponent(url);
   switch (cid) {
     case "shadowrocket": return "shadowrocket://install?module=" + url;

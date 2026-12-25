@@ -2,7 +2,7 @@
 #!desc=拦截豆瓣开屏广告接口、广告图片与广告计数域名。装好后请清除豆瓣缓存或重装 App，缓存的广告素材才会消失。需开启 HTTPS 解密（MITM）并信任证书，URL 重写才会生效。
 #!author=Muse
 #!date=2026-12-25
-#!url=https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/Douban-adblock.sgmodule
+#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/Douban-adblock.sgmodule
 
 [Rule]
 # 广告计数/上报域名（抓包实测 erebor.douban.com/win/ 及多次计数请求）

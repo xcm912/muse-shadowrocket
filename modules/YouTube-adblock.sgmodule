@@ -2,7 +2,7 @@
 #!desc=拦截 YouTube App 与网页版的贴片广告、信息流广告和广告统计。需开启 HTTPS 解密（MITM）并信任证书；装好后彻底关掉 YouTube App 再打开。核心响应处理脚本引用 Maasea 维护的 youtube.response.js（见说明文档）。
 #!author=Lucky（脚本：Maasea）
 #!date=2026-12-25
-#!url=https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/YouTube-adblock.sgmodule
+#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/YouTube-adblock.sgmodule
 
 [Rule]
 # 拒绝 YouTube 的 UDP/QUIC 流量，强制走 TCP 的 HTTPS，
