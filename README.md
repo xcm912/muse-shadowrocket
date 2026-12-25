@@ -2,6 +2,8 @@
 
 Jason 的小火箭（Shadowrocket）规则仓库，由 Lucky 维护。
 
+**📱 一键导入页面：https://xcm912.github.io/muse-shadowrocket/**（在装了小火箭的 iPhone 上打开，点规则的「一键导入」自动跳到小火箭安装；电脑上打开则复制链接手动导入）
+
 这里存放为 Jason 编写或从其他客户端（如 Loon、Surge）转换过来的小火箭模块（`.sgmodule`）。每条规则都必须有配套说明，写清楚它是干什么的、每一条规则拦的是什么、怎么导入、有什么注意事项，避免以后忘了这是什么规则。
 
 > ⚠️ 本仓库是公开仓库。规则里不要写任何私人信息：不要放账号、密码、Cookie、Token、订阅链接、私人域名等。
@@ -26,6 +28,7 @@ Jason 的小火箭（Shadowrocket）规则仓库，由 Lucky 维护。
 ## 仓库结构
 
 ```text
+index.html GitHub Pages 一键导入页面（https://xcm912.github.io/muse-shadowrocket/）
 modules/   小火箭模块文件（.sgmodule），可直接用 raw 链接导入
 docs/      每条规则的说明文档，与 modules 里的文件同名
 README.md  本文件：规则索引和维护约定
@@ -33,7 +36,7 @@ README.md  本文件：规则索引和维护约定
 
 ## 维护约定（写新规则时遵守）
 
-1. 新规则放 `modules/<规则名>.sgmodule`，同时写 `docs/<规则名>.md` 说明，并在本 README 的规则索引表里加一行。
+1. 新规则放 `modules/<规则名>.sgmodule`，同时写 `docs/<规则名>.md` 说明，在本 README 的规则索引表里加一行，并在 `index.html` 的 `RULES` 数组里加一条（名称、文件名、简介、标签、是否需 MITM、更新日期、搜索关键词），这样一键导入页面会自动展示新规则。改规则时同步更新页面上的日期。
 2. 说明文档必须写清：
    - 这条规则是干什么的、针对哪个 App / 网站；
    - 来源（自己抓包写的，还是从 Loon / Surge 等转换的，附原始链接）；

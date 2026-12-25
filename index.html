@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>muse-shadowrocket · 小火箭规则</title>
+<meta name="description" content="Jason 的小火箭（Shadowrocket）规则仓库：一键导入去广告模块，每条规则都有说明文档。">
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:rgba(255,255,255,.045);
+    --border:rgba(255,255,255,.09); --text:#eef1f6; --muted:#9aa4b2;
+    --accent:#4da3ff; --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh;
+    padding:calc(28px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 85% -60px, rgba(77,163,255,.20), transparent 65%),
+      radial-gradient(520px 360px at -10% 30%, rgba(0,181,29,.10), transparent 65%),
+      radial-gradient(520px 360px at 110% 75%, rgba(255,0,51,.10), transparent 65%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  header{text-align:center;padding:14px 0 8px}
+  .logo{
+    width:74px;height:74px;margin:0 auto 16px;border-radius:22px;
+    display:flex;align-items:center;justify-content:center;font-size:38px;
+    background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    border:1px solid var(--border);
+    box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  h1{font-size:27px;font-weight:800;letter-spacing:.2px}
+  h1 .thin{color:var(--muted);font-weight:600}
+  .sub{margin-top:9px;color:var(--muted);font-size:14.5px;line-height:1.65}
+  .sub b{color:var(--text);font-weight:600}
+  .stats{display:flex;gap:10px;justify-content:center;margin:20px 0 6px;flex-wrap:wrap}
+  .stat{
+    background:var(--card);border:1px solid var(--border);border-radius:999px;
+    padding:7px 15px;font-size:13px;color:var(--muted);
+  }
+  .stat b{color:var(--text);font-weight:700}
+  .search{margin:22px 0 16px;position:relative}
+  .search input{
+    width:100%;padding:14px 16px 14px 44px;border-radius:16px;font-size:15.5px;
+    background:var(--card);border:1px solid var(--border);color:var(--text);outline:none;
+    transition:border-color .2s, background .2s;
+  }
+  .search input:focus{border-color:rgba(77,163,255,.55);background:rgba(255,255,255,.07)}
+  .search input::placeholder{color:#6b7482}
+  .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.55}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;margin-bottom:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 28px rgba(0,0,0,.32);
+  }
+  .card-top{display:flex;gap:15px;align-items:flex-start}
+  .badge{
+    flex:0 0 auto;width:56px;height:56px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;font-weight:800;color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 8px 18px rgba(0,0,0,.35);
+  }
+  .card h2{font-size:19px;font-weight:750;line-height:1.3}
+  .file{font-size:12.5px;color:#6b7482;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+  .desc{margin-top:13px;color:#c6cdd8;font-size:14.5px;line-height:1.7}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tag{
+    font-size:12px;padding:4.5px 11px;border-radius:999px;color:var(--muted);
+    border:1px solid var(--border);background:rgba(255,255,255,.035);
+  }
+  .tag.warn{color:#ffb86b;border-color:rgba(255,184,107,.35);background:rgba(255,184,107,.07)}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .import{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px;border-radius:15px;text-decoration:none;color:#fff;
+    font-size:16.5px;font-weight:750;letter-spacing:.3px;
+    box-shadow:0 10px 24px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .12s, filter .12s;
+  }
+  .import:active{transform:scale(.98);filter:brightness(1.12)}
+  .row{display:flex;gap:10px}
+  .btn{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:12px 8px;border-radius:13px;font-size:14px;font-weight:600;
+    color:var(--text);text-decoration:none;cursor:pointer;
+    background:rgba(255,255,255,.055);border:1px solid var(--border);
+    font-family:inherit;transition:background .15s, transform .12s;
+  }
+  .btn:active{transform:scale(.98);background:rgba(255,255,255,.1)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:36px 0;font-size:14.5px}
+  details{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:4px 20px;margin-top:22px;
+  }
+  summary{
+    cursor:pointer;padding:16px 0;font-size:15.5px;font-weight:700;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--muted);font-size:17px}
+  details[open] summary::after{content:"－"}
+  .guide{padding:0 0 18px;color:#c6cdd8;font-size:14px;line-height:1.85}
+  .guide ol{padding-left:20px}
+  .guide li{margin:5px 0}
+  .guide b{color:var(--text)}
+  .guide .note{margin-top:10px;color:#ffb86b}
+  footer{text-align:center;margin-top:30px;color:#6b7482;font-size:13px;line-height:2}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #4a5261}
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:rgba(28,33,45,.96);border:1px solid var(--border);color:var(--text);
+    padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;
+    box-shadow:0 14px 34px rgba(0,0,0,.5);transition:opacity .25s, transform .25s;z-index:9;
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🚀</div>
+    <h1>muse<span class="thin">-shadowrocket</span></h1>
+    <p class="sub">Jason 的小火箭规则仓库<br>点 <b>一键导入</b>，自动跳到小火箭完成安装<br>每条规则都有说明，先看清再装</p>
+    <div class="stats">
+      <span class="stat"><b id="count">–</b> 条规则</span>
+      <span class="stat">由 <b>Lucky</b> 维护</span>
+      <span class="stat">更新 <b id="updated">–</b></span>
+    </div>
+  </header>
+
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#eef1f6" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="q" type="search" placeholder="搜索规则，比如：豆瓣 / YouTube" autocomplete="off">
+  </div>
+
+  <main id="list"></main>
+  <p class="empty" id="empty">没有找到这条规则，换个关键词试试</p>
+
+  <details>
+    <summary>第一次用？先看这里</summary>
+    <div class="guide">
+      <ol>
+        <li>在本页点规则的 <b>一键导入</b>，会自动打开小火箭并下载模块，确认启用即可。</li>
+        <li>带 <b>需 MITM</b> 标签的规则，还要在小火箭里开启 <b>HTTPS 解密</b>：配置 → HTTPS 解密 → 生成并安装证书。</li>
+        <li>到 iPhone「设置 → 通用 → VPN 与设备管理」安装描述文件，再到「通用 → 关于本机 → 证书信任设置」开启对小火箭证书的完全信任。</li>
+        <li>全局路由用 <b>配置</b> 模式，规则才稳定生效。</li>
+        <li>装好后把对应 App 彻底关掉再打开（个别 App 还要清缓存），广告才会消失。</li>
+      </ol>
+      <p class="note">⚠️ 一键导入只在装了小火箭的 iPhone / iPad 上有效。在电脑上打开本页时，请用「复制链接」，到小火箭「配置 → 模块 → +」粘贴导入。</p>
+    </div>
+  </details>
+
+  <footer>
+    源码与说明都在 <a href="https://github.com/xcm912/muse-shadowrocket" target="_blank" rel="noopener">GitHub 仓库</a><br>
+    公开仓库 · 不含任何私人凭据与订阅链接
+  </footer>
+</div>
+
+<div class="toast" id="toast">链接已复制</div>
+
+<script>
+const RAW = "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/";
+const DOCS = "https://github.com/xcm912/muse-shadowrocket/blob/main/docs/";
+
+/* 新增规则时在这里加一条，页面自动展示；同时写 docs/<同名>.md 说明并更新 README 索引 */
+const RULES = [
+  {
+    name: "豆瓣去广告",
+    file: "Douban-adblock.sgmodule",
+    badge: "豆",
+    color: "linear-gradient(145deg,#00c41f,#007a14)",
+    btn: "linear-gradient(145deg,#00b51d,#008a16)",
+    desc: "拦截豆瓣开屏广告接口、信息流广告图片、广告计数域名，以及穿山甲、优量汇等第三方广告 SDK。装好后清一下豆瓣缓存或重装 App。",
+    tags: ["去广告", "豆瓣"],
+    mitm: true,
+    date: "2026-12-25",
+    keywords: "douban 豆瓣 开屏 信息流 穿山甲 优量汇"
+  },
+  {
+    name: "YouTube 去广告",
+    file: "YouTube-adblock.sgmodule",
+    badge: "▶",
+    color: "linear-gradient(145deg,#ff2e4d,#c4001d)",
+    btn: "linear-gradient(145deg,#ff0033,#d1002a)",
+    desc: "拦截 YouTube App 与网页版的贴片广告、信息流广告和广告统计。核心脚本引用 Maasea 维护的 youtube.response.js 处理接口响应，装好后彻底关掉 YouTube 再打开。",
+    tags: ["去广告", "YouTube", "含第三方脚本"],
+    mitm: true,
+    date: "2026-12-25",
+    keywords: "youtube 油管 贴片 shorts google 广告"
+  }
+];
+
+const list = document.getElementById("list");
+const empty = document.getElementById("empty");
+document.getElementById("count").textContent = RULES.length;
+document.getElementById("updated").textContent =
+  RULES.map(r => r.date).sort().pop();
+
+function card(r) {
+  const url = RAW + r.file;
+  const el = document.createElement("article");
+  el.className = "card";
+  el.dataset.keywords = (r.name + " " + r.file + " " + r.keywords).toLowerCase();
+  el.innerHTML = `
+    <div class="card-top">
+      <div class="badge" style="background:${r.color}">${r.badge}</div>
+      <div>
+        <h2>${r.name}</h2>
+        <div class="file">${r.file}</div>
+      </div>
+    </div>
+    <p class="desc">${r.desc}</p>
+    <div class="tags">
+      ${r.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+      ${r.mitm ? '<span class="tag warn">需 MITM 解密</span>' : ""}
+      <span class="tag">更新 ${r.date}</span>
+    </div>
+    <div class="actions">
+      <a class="import" style="background:${r.btn}" href="shadowrocket://install?module=${url}">🚀 一键导入小火箭</a>
+      <div class="row">
+        <button class="btn" data-copy="${url}">复制链接</button>
+        <a class="btn" href="${DOCS}${r.file.replace(".sgmodule", ".md")}" target="_blank" rel="noopener">查看说明</a>
+        <a class="btn" href="${url}" target="_blank" rel="noopener">查看源码</a>
+      </div>
+    </div>`;
+  return el;
+}
+RULES.forEach(r => list.appendChild(card(r)));
+
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  try {
+    await navigator.clipboard.writeText(b.dataset.copy);
+    showToast("链接已复制，去小火箭粘贴导入");
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = b.dataset.copy;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    showToast("链接已复制，去小火箭粘贴导入");
+  }
+});
+
+document.getElementById("q").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll(".card").forEach(c => {
+    const hit = !q || c.dataset.keywords.includes(q);
+    c.style.display = hit ? "" : "none";
+    if (hit) visible++;
+  });
+  empty.style.display = visible ? "none" : "block";
+});
+</script>
+</body>
+</html>
