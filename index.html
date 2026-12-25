@@ -213,7 +213,7 @@ const RULES = [
     date: "2026-12-25",
     doc: "YouTube-adblock.md",
     keywords: "youtube 油管 贴片 shorts google 广告",
-    clients: { shadowrocket: RAW + "YouTube-adblock.sgmodule" }
+    clients: { shadowrocket: RAW + "YouTube-adblock.sgmodule", quantumultx: "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf" }
   },
 {
   "name": "去广告（启动页融合）",
@@ -543,6 +543,28 @@ const RULES = [
     "quantumultx": "https://yfamilys.com/rewrite/tpp.conf",
     "surge": "https://yfamilys.com/module/tpp.module",
     "stash": "https://yfamilys.com/stoverride/tpp.stoverride"
+  }
+},
+{
+  "name": "去广告 Lite（blackmatrix7）",
+  "badge": "净",
+  "color": "linear-gradient(145deg,#0ea5e9,#0369a1)",
+  "btn": "linear-gradient(145deg,#0ea5e9,#0369a1)",
+  "desc": "圈X懒人配置同款去广告重写，官方五客户端版。纯 URL 重写拦截（约 1229 条）无脚本，MITM 域名约 902 个范围较宽。和去广告三档选一类装，别叠加。",
+  "tags": [
+    "去广告",
+    "精选"
+  ],
+  "mitm": true,
+  "date": "2026-12-25",
+  "doc": "AdvertisingLite.md",
+  "keywords": "advertisinglite blackmatrix7 去广告 lite 懒人配置",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Shadowrocket/AdvertisingLite/AdvertisingLite.sgmodule",
+    "loon": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Loon/AdvertisingLite/AdvertisingLite.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/QuantumultX/AdvertisingLite/AdvertisingLite.conf",
+    "surge": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Surge/AdvertisingLite/AdvertisingLite.sgmodule",
+    "stash": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Stash/AdvertisingLite/AdvertisingLite.stoverride"
   }
 }
 ];
