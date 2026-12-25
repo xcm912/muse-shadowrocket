@@ -2,7 +2,7 @@
 
 Jason 的小火箭（Shadowrocket）规则仓库，由 Lucky 维护。
 
-**📱 一键导入页面：https://xcm912.github.io/muse-shadowrocket/**（在装了小火箭的 iPhone 上打开，点规则的「一键导入」自动跳到小火箭安装；电脑上打开则复制链接手动导入）
+**📱 一键导入页面：https://rules.aluckymickey.eu.org/**（在装了小火箭的 iPhone 上打开，点规则的「一键导入」自动跳到小火箭安装；电脑上打开则复制链接手动导入）
 
 这里存放为 Jason 编写或从其他客户端（如 Loon、Surge）转换过来的小火箭模块（`.sgmodule`）。每条规则都必须有配套说明，写清楚它是干什么的、每一条规则拦的是什么、怎么导入、有什么注意事项，避免以后忘了这是什么规则。
 
