@@ -1,7 +1,7 @@
 #!name=广告SDK拦截（门禁/小众App）
 #!desc=拦截穿山甲/优量汇/快手/百度等通用广告SDK域名，针对叮咚门禁等没有专用净化规则的小众App开屏广告。无需MITM。注意：可能影响其他App的激励广告（看广告领奖励）。
 #!author=Lucky
-#!date=2026-12-28
+#!date=2026-12-28 v2
 #!url=https://ddgit.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/AdSDK-block.sgmodule
 
 [Rule]
@@ -21,3 +21,22 @@ DOMAIN-SUFFIX,admobile.top,REJECT
 DOMAIN-SUFFIX,mediav.com,REJECT
 DOMAIN-SUFFIX,sigmob.cn,REJECT
 DOMAIN-SUFFIX,adsco.re,REJECT
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,zijieapi.com,REJECT
+DOMAIN-SUFFIX,snssdk.com,REJECT
+DOMAIN-SUFFIX,ttcdn-tos.pstatp.com,REJECT
+DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
+DOMAIN-SUFFIX,applovin.com,REJECT
+DOMAIN-SUFFIX,ironsrc.com,REJECT
+DOMAIN-SUFFIX,supersonicads.com,REJECT
+DOMAIN-SUFFIX,vungle.com,REJECT
+DOMAIN-SUFFIX,chartboost.com,REJECT
+DOMAIN-SUFFIX,adcolony.com,REJECT
+DOMAIN-SUFFIX,mintegral.com,REJECT
+DOMAIN-SUFFIX,rayjump.com,REJECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,app-measurement.com,REJECT
+DOMAIN-SUFFIX,adjust.com,REJECT
+DOMAIN-SUFFIX,appsflyer.com,REJECT
