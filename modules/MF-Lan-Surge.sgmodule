@@ -2,7 +2,7 @@
 #!desc=局域网/内网地址直连，访问路由器、NAS、打印机不走代理。 规则源 mingforge/ios-rules，每日自动更新。
 #!author=Lucky（规则源 mingforge）
 #!date=2026-12-28
-#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Lan-Surge.sgmodule
+#!url=https://ddgit.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Lan-Surge.sgmodule
 
 [Rule]
 RULE-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Surge/Lan/Lan.list,update-interval=86400,DIRECT
