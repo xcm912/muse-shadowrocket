@@ -39,3 +39,10 @@ Jason 2026-12-28 要求长期关注此站：有更新/新增好规则及时更�
 - 来源：fmz200/wool_scripts（奶思），经 mingforge 同步，文件日期 2026-11-11；五客户端版在 mingforge `rewrite/` 目录，圈X 为 snippet 重写。
 - 内容：开屏广告 `maicai.api.ddxq.mobi/advert/`、首页弹窗 `getHomeAdPop`、VIP 弹窗/我的页 VIP 栏、首页悬浮窗、购物车 VIP 引导、订单推荐拦截，另拦 3 个追踪域名；含脚本净化（ddxq.js），需 MITM（maicai/gw/user.api.ddxq.mobi）。
 - 注意：作者注明某些 App 要清缓存或重装拦截才生效；Jason 真机效果待确认。背景：去广告 Lite 上游 2025-07 停更，单用拦不住叮咚广告。
+
+## 广告SDK拦截（门禁/小众App，2026-12-28）
+
+- 背景：Jason 反馈「叮咚门禁」App 开广告（非叮咚买菜，买菜净化卡已撤下）；mingforge 762 条单 App 净化与 yfamily 均无门禁类专用规则。
+- 做法：自写模块 `modules/AdSDK-block.sgmodule`，域名拦截通用广告 SDK（穿山甲 pangolin/pglstatp、优量汇 gdt/e.qq/ugdtimg、快手 adkwai/kwad、百度 mobads、Sigmob 等），无需 MITM。
+- 副作用：通用 SDK 域名，其他 App 的激励广告（看广告领奖励）可能受影响；若门禁广告来自自有服务器下发而非广告 SDK，此模块拦不住，需抓包看域名再补。
+- 验证：链接/格式已核对；真机效果待 Jason 确认。

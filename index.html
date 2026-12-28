@@ -597,26 +597,22 @@ const RULES = [
   }
 },
 {
-  "name": "叮咚买菜净化",
-  "badge": "叮",
-  "color": "linear-gradient(145deg,#22c55e,#15803d)",
-  "btn": "linear-gradient(145deg,#22c55e,#16a34a)",
-  "desc": "叮咚买菜专用净化（fmz200/奶思维护，2026-11 更新）：开屏广告、首页弹窗、VIP 弹窗、悬浮窗、购物车/订单推荐拦截。需 MITM；装好后清叮咚缓存或重装才生效。",
+  "name": "广告SDK拦截（门禁/小众App）",
+  "badge": "门",
+  "color": "linear-gradient(145deg,#f59e0b,#b45309)",
+  "btn": "linear-gradient(145deg,#f59e0b,#d97706)",
+  "desc": "针对叮咚门禁等没有专用规则的小众 App：拦截穿山甲/优量汇/快手/百度等通用广告 SDK 域名，去开屏广告，无需 MITM。可能影响其他 App 看广告领奖励。",
   "tags": [
     "去广告",
-    "净化",
-    "mingforge"
+    "门禁",
+    "精选"
   ],
-  "mitm": true,
+  "mitm": false,
   "date": "2026-12-28",
   "doc": "mingforge.md",
-  "keywords": "叮咚 叮咚买菜 ddxq dingdong 净化",
+  "keywords": "叮咚 门禁 广告sdk 穿山甲 优量汇 开屏 小众app",
   "clients": {
-    "shadowrocket": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rewrite/Shadowrocket/%E5%8F%AE%E5%92%9A%E4%B9%B0%E8%8F%9C.srmodule",
-    "loon": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rewrite/Loon/%E5%8F%AE%E5%92%9A%E4%B9%B0%E8%8F%9C.lpx",
-    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rewrite/%E5%8F%AE%E5%92%9A%E4%B9%B0%E8%8F%9C.snippet",
-    "surge": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rewrite/Surge/%E5%8F%AE%E5%92%9A%E4%B9%B0%E8%8F%9C.sgmodule",
-    "stash": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rewrite/Stash/%E5%8F%AE%E5%92%9A%E4%B9%B0%E8%8F%9C.stoverride"
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/AdSDK-block.sgmodule"
   }
 },
 {
