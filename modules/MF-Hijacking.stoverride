@@ -1,0 +1,11 @@
+name: 运营商劫持拦截（mingforge）
+desc: 拦截运营商 DNS/HTTP 劫持与弹窗注入域名。 规则源 mingforge/ios-rules，每日自动更新。
+rule-providers:
+  mf-hijacking:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Stash/Hijacking/Hijacking.yaml
+    interval: 86400
+rules:
+  - RULE-SET,mf-hijacking,REJECT

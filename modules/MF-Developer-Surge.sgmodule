@@ -1,0 +1,8 @@
+#!name=开发者分流（mingforge）
+#!desc=开发者服务域名（包管理/云服务/文档等）走代理，约770条。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Developer-Surge.sgmodule
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Surge/Developer/Developer.list,update-interval=86400,PROXY

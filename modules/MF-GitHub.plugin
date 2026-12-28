@@ -1,0 +1,7 @@
+#!name=GitHub分流（mingforge）
+#!desc=GitHub 域名走代理，拉代码/Release 更稳。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+
+[Remote Rule]
+https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Loon/GitHub/GitHub.list, policy=PROXY, tag=GitHub分流, enabled=true

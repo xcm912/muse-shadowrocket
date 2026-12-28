@@ -595,6 +595,294 @@ const RULES = [
     "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/AdvertisingFilter-Surge.sgmodule",
     "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/AdvertisingFilter.stoverride"
   }
+},
+{
+  "name": "去广告域名集（mingforge）",
+  "badge": "拦",
+  "color": "linear-gradient(145deg,#ef4444,#ef4444)",
+  "btn": "linear-gradient(145deg,#ef4444,#ef4444)",
+  "desc": "mingforge 合并 anti-AD/ACL4SSR/Cats-Team 的去广告域名集，约11.3万条，比29万条的修复版轻。只装一个分流去广告，别和修复版叠加。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "adblock mingforge 分流 去广告域名集 reject",
+  "qxType": "filter",
+  "qxPolicy": "reject",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-AdBlock.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-AdBlock.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/AdBlock.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-AdBlock-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-AdBlock.stoverride"
+  }
+},
+{
+  "name": "国内直连（mingforge）",
+  "badge": "直",
+  "color": "linear-gradient(145deg,#22c55e,#22c55e)",
+  "btn": "linear-gradient(145deg,#22c55e,#22c55e)",
+  "desc": "中国大陆域名/IP 全集，国内站点走直连不绕代理。约12.3万条，SR/Surge/圈X 为全量，Loon/Stash 为精简版。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "chinamax mingforge 分流 国内直连 direct",
+  "qxType": "filter",
+  "qxPolicy": "direct",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-ChinaMax.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-ChinaMax.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/ChinaMax/ChinaMax.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-ChinaMax-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-ChinaMax.stoverride"
+  }
+},
+{
+  "name": "局域网直连（mingforge）",
+  "badge": "局",
+  "color": "linear-gradient(145deg,#14b8a6,#14b8a6)",
+  "btn": "linear-gradient(145deg,#14b8a6,#14b8a6)",
+  "desc": "局域网/内网地址直连，访问路由器、NAS、打印机不走代理。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "lan mingforge 分流 局域网直连 direct",
+  "qxType": "filter",
+  "qxPolicy": "direct",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Lan.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Lan.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Lan/Lan.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Lan-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Lan.stoverride"
+  }
+},
+{
+  "name": "运营商劫持拦截（mingforge）",
+  "badge": "劫",
+  "color": "linear-gradient(145deg,#f97316,#f97316)",
+  "btn": "linear-gradient(145deg,#f97316,#f97316)",
+  "desc": "拦截运营商 DNS/HTTP 劫持与弹窗注入域名。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "hijacking mingforge 分流 运营商劫持拦截 reject",
+  "qxType": "filter",
+  "qxPolicy": "reject",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Hijacking.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Hijacking.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Hijacking/Hijacking.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Hijacking-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Hijacking.stoverride"
+  }
+},
+{
+  "name": "隐私追踪拦截（mingforge）",
+  "badge": "隐",
+  "color": "linear-gradient(145deg,#a855f7,#a855f7)",
+  "btn": "linear-gradient(145deg,#a855f7,#a855f7)",
+  "desc": "隐私追踪/统计域名集，约4万条。可能影响部分 App 统计与登录，异常先关这条。SR/Surge/圈X 全量，Loon/Stash 精简。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "privacy mingforge 分流 隐私追踪拦截 reject",
+  "qxType": "filter",
+  "qxPolicy": "reject",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Privacy.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Privacy.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Privacy/Privacy.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Privacy-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Privacy.stoverride"
+  }
+},
+{
+  "name": "全球媒体分流（mingforge）",
+  "badge": "媒",
+  "color": "linear-gradient(145deg,#ec4899,#ec4899)",
+  "btn": "linear-gradient(145deg,#ec4899,#ec4899)",
+  "desc": "Netflix/Disney/HBO/Spotify 等全球流媒体域名走代理。SR/Surge/圈X 全量，Loon/Stash 精简。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "globalmedia mingforge 分流 全球媒体分流 proxy",
+  "qxType": "filter",
+  "qxPolicy": "proxy",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GlobalMedia.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GlobalMedia.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/GlobalMedia/GlobalMedia.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GlobalMedia-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GlobalMedia.stoverride"
+  }
+},
+{
+  "name": "全球AI分流（mingforge）",
+  "badge": "AI",
+  "color": "linear-gradient(145deg,#6366f1,#6366f1)",
+  "btn": "linear-gradient(145deg,#6366f1,#6366f1)",
+  "desc": "OpenAI/Claude/Gemini 等全球 AI 服务走代理，约879条。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "globalai mingforge 分流 全球AI分流 proxy",
+  "qxType": "filter",
+  "qxPolicy": "proxy",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GlobalAI.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GlobalAI.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/GlobalAI/GlobalAI.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GlobalAI-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GlobalAI.stoverride"
+  }
+},
+{
+  "name": "Telegram分流（mingforge）",
+  "badge": "TG",
+  "color": "linear-gradient(145deg,#0ea5e9,#0ea5e9)",
+  "btn": "linear-gradient(145deg,#0ea5e9,#0ea5e9)",
+  "desc": "Telegram 域名与 IP 段走代理。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "telegram mingforge 分流 Telegram分流 proxy",
+  "qxType": "filter",
+  "qxPolicy": "proxy",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Telegram.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Telegram.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Telegram/Telegram.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Telegram-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Telegram.stoverride"
+  }
+},
+{
+  "name": "Netflix分流（mingforge）",
+  "badge": "N",
+  "color": "linear-gradient(145deg,#dc2626,#dc2626)",
+  "btn": "linear-gradient(145deg,#dc2626,#dc2626)",
+  "desc": "Netflix 域名与 IP 段走代理，约1626条。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "netflix mingforge 分流 Netflix分流 proxy",
+  "qxType": "filter",
+  "qxPolicy": "proxy",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Netflix.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Netflix.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Netflix/Netflix.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Netflix-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Netflix.stoverride"
+  }
+},
+{
+  "name": "YouTube分流（mingforge）",
+  "badge": "YT",
+  "color": "linear-gradient(145deg,#ff0000,#ff0000)",
+  "btn": "linear-gradient(145deg,#ff0000,#ff0000)",
+  "desc": "YouTube 域名走代理（分流用，不是去广告；去广告装 YouTube 去广告卡）。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "youtube mingforge 分流 YouTube分流 proxy",
+  "qxType": "filter",
+  "qxPolicy": "proxy",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-YouTube.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-YouTube.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/YouTube/YouTube.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-YouTube-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-YouTube.stoverride"
+  }
+},
+{
+  "name": "GitHub分流（mingforge）",
+  "badge": "GH",
+  "color": "linear-gradient(145deg,#334155,#334155)",
+  "btn": "linear-gradient(145deg,#334155,#334155)",
+  "desc": "GitHub 域名走代理，拉代码/Release 更稳。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "github mingforge 分流 GitHub分流 proxy",
+  "qxType": "filter",
+  "qxPolicy": "proxy",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GitHub.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GitHub.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/GitHub/GitHub.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GitHub-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-GitHub.stoverride"
+  }
+},
+{
+  "name": "开发者分流（mingforge）",
+  "badge": "开",
+  "color": "linear-gradient(145deg,#0891b2,#0891b2)",
+  "btn": "linear-gradient(145deg,#0891b2,#0891b2)",
+  "desc": "开发者服务域名（包管理/云服务/文档等）走代理，约770条。",
+  "tags": [
+    "分流",
+    "mingforge"
+  ],
+  "mitm": false,
+  "date": "2026-12-28",
+  "doc": "mingforge.md",
+  "keywords": "developer mingforge 分流 开发者分流 proxy",
+  "qxType": "filter",
+  "qxPolicy": "proxy",
+  "clients": {
+    "shadowrocket": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Developer.sgmodule",
+    "loon": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Developer.plugin",
+    "quantumultx": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Developer/Developer.list",
+    "surge": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Developer-Surge.sgmodule",
+    "stash": "https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Developer.stoverride"
+  }
 }
 ];
 
@@ -603,7 +891,7 @@ const GH_PROXY = "https://445569.pages.dev/";
 function proxify(url) {
   return /^https:\/\/(raw\.githubusercontent\.com|github\.com)\//.test(url) ? GH_PROXY + url : url;
 }
-function buildImport(cid, url, name, qxType) {
+function buildImport(cid, url, name, qxType, qxPolicy) {
   url = proxify(url);
   const enc = encodeURIComponent(url);
   switch (cid) {
@@ -613,7 +901,7 @@ function buildImport(cid, url, name, qxType) {
     case "stash": return "stash://install-override?url=" + enc;
     case "quantumultx":
       const key = qxType === "filter" ? "filter_remote" : "rewrite_remote";
-      const suffix = qxType === "filter" ? ", tag=" + name + ", force-policy=reject" : ", tag=" + name;
+      const suffix = qxType === "filter" ? ", tag=" + name + ", force-policy=" + (qxPolicy || "reject") : ", tag=" + name;
       return "quantumult-x:///add-resource?remote-resource=" +
         encodeURIComponent(JSON.stringify({ [key]: [url + suffix] }));
     default: return url;
@@ -653,7 +941,7 @@ function card(r) {
   const cid = (activeClient !== "all" && r.clients[activeClient])
     ? activeClient : Object.keys(r.clients)[0];
   const url = r.clients[cid];
-  const importHref = buildImport(cid, url, r.name, r.qxType);
+  const importHref = buildImport(cid, url, r.name, r.qxType, r.qxPolicy);
   const el = document.createElement("article");
   el.className = "card" + (r.pin ? " pinned" : "");
   el.innerHTML = `

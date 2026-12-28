@@ -1,0 +1,9 @@
+#!name=隐私追踪拦截（mingforge）
+#!desc=隐私追踪/统计域名集，约4万条。可能影响部分 App 统计与登录，异常先关这条。SR/Surge/圈X 全量，Loon/Stash 精简。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Privacy.sgmodule
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Shadowrocket/Privacy/Privacy.list,REJECT
+DOMAIN-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Shadowrocket/Privacy/Privacy_Domain.list,REJECT

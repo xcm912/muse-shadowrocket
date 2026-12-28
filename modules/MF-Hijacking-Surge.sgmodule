@@ -1,0 +1,8 @@
+#!name=运营商劫持拦截（mingforge）
+#!desc=拦截运营商 DNS/HTTP 劫持与弹窗注入域名。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Hijacking-Surge.sgmodule
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Surge/Hijacking/Hijacking.list,update-interval=86400,REJECT

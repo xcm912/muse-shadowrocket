@@ -1,0 +1,8 @@
+#!name=YouTube分流（mingforge）
+#!desc=YouTube 域名走代理（分流用，不是去广告；去广告装 YouTube 去广告卡）。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-YouTube.sgmodule
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Shadowrocket/YouTube/YouTube.list,PROXY

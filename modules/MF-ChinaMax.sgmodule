@@ -1,0 +1,9 @@
+#!name=国内直连（mingforge）
+#!desc=中国大陆域名/IP 全集，国内站点走直连不绕代理。约12.3万条，SR/Surge/圈X 为全量，Loon/Stash 为精简版。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-ChinaMax.sgmodule
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Shadowrocket/ChinaMax/ChinaMax.list,DIRECT
+DOMAIN-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Shadowrocket/ChinaMax/ChinaMax_Domain.list,DIRECT

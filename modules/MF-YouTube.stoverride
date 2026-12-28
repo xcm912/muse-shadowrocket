@@ -1,0 +1,11 @@
+name: YouTube分流（mingforge）
+desc: YouTube 域名走代理（分流用，不是去广告；去广告装 YouTube 去广告卡）。 规则源 mingforge/ios-rules，每日自动更新。
+rule-providers:
+  mf-youtube:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Stash/YouTube/YouTube.yaml
+    interval: 86400
+rules:
+  - RULE-SET,mf-youtube,PROXY

@@ -1,0 +1,7 @@
+#!name=Netflix分流（mingforge）
+#!desc=Netflix 域名与 IP 段走代理，约1626条。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+
+[Remote Rule]
+https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Loon/Netflix/Netflix.list, policy=PROXY, tag=Netflix分流, enabled=true

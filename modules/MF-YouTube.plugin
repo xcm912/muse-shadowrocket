@@ -1,0 +1,7 @@
+#!name=YouTube分流（mingforge）
+#!desc=YouTube 域名走代理（分流用，不是去广告；去广告装 YouTube 去广告卡）。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+
+[Remote Rule]
+https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Loon/YouTube/YouTube.list, policy=PROXY, tag=YouTube分流, enabled=true

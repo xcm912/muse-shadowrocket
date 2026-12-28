@@ -1,0 +1,11 @@
+name: Netflix分流（mingforge）
+desc: Netflix 域名与 IP 段走代理，约1626条。 规则源 mingforge/ios-rules，每日自动更新。
+rule-providers:
+  mf-netflix:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Stash/Netflix/Netflix.yaml
+    interval: 86400
+rules:
+  - RULE-SET,mf-netflix,PROXY

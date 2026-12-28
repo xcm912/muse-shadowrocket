@@ -1,0 +1,35 @@
+# mingforge 分流规则精选（Ordiluna / ios-rules）
+
+来源：https://mingforge.github.io/ （Ordiluna），仓库 https://github.com/mingforge/ios-rules ，GPL-3.0，每日自动更新。
+上游致谢含 blackmatrix7、v2fly/domain-list-community、fmz200、anti-AD、ACL4SSR、Cats-Team/AdRules 等；mingforge 做多源合并与 11 客户端格式转换。
+
+## 站点盘点（2026-12-28 核查）
+- 分流 rule 1,772 个服务、去广告 filter 762 条、重写 rewrite 12 条、图标 19 个合集。
+- 去广告 filter 多为单 App 净化片段（fmz200 等），与本站已有去广告三档/Lite 重叠，未批量收录；重写 12 条多为小工具，未收录。
+- 本次精选 12 条常用分流，做成五客户端一键导入：小火箭/Surge/Loon/Stash 为本站包装模块（引用上游规则集自动更新），圈X 一键加 filter_remote 并设策略。
+
+## 收录清单与策略
+| 规则 | 策略 | 规模 | 说明 |
+|---|---|---|---|
+| 去广告域名集 AdBlock | REJECT | 112,778 | anti-AD/ACL4SSR/Cats-Team 合并；与分流去广告修复版（29万）二选一，勿叠加 |
+| 国内直连 ChinaMax | DIRECT | 123,114 | 国内域名/IP 直连 |
+| 局域网直连 Lan | DIRECT | 142 | 内网地址直连 |
+| 运营商劫持拦截 Hijacking | REJECT | 228 | 劫持/弹窗注入域名 |
+| 隐私追踪拦截 Privacy | REJECT | 39,936 | 追踪统计域名，可能影响统计/登录 |
+| 全球媒体 GlobalMedia | PROXY | 2,341 | 流媒体走代理 |
+| 全球AI GlobalAI | PROXY | 879 | AI 服务走代理 |
+| Telegram | PROXY | 63 | 含 IP 段 |
+| Netflix | PROXY | 1,626 | 含 IP 段 |
+| YouTube分流 | PROXY | 199 | 分流非去广告 |
+| GitHub | PROXY | 74 | 代码托管 |
+| 开发者 Developer | PROXY | 770 | 开发者服务 |
+
+## 注意事项
+- 全部为分流规则，不需要 MITM。
+- ChinaMax / Privacy / GlobalMedia：小火箭、Surge、圈X 为全量（RULE-SET+DOMAIN-SET）；Loon、Stash 上游只有精简版，覆盖较少。
+- PROXY 策略走你配置里的代理策略组；DIRECT/REJECT 为内置策略。
+- 包装模块头部 `#!url=` 走 445569 代理更新；规则集本体引用 mingforge 上游 raw 链接，每日跟随更新。
+- 验证：2026-12-28 逐条验证 12 条 × 五客户端上游链接全部 200、格式抽查正常；真机效果待 Jason 实测。
+
+## 持续关注
+Jason 2026-12-28 要求长期关注此站：有更新/新增好规则及时更新或加入本站。已设每周自动检查（对比 index.json 计数与新增服务），有值得收录的新增再上架并通知。

@@ -1,0 +1,11 @@
+name: Telegram分流（mingforge）
+desc: Telegram 域名与 IP 段走代理。 规则源 mingforge/ios-rules，每日自动更新。
+rule-providers:
+  mf-telegram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Stash/Telegram/Telegram.yaml
+    interval: 86400
+rules:
+  - RULE-SET,mf-telegram,PROXY

@@ -1,0 +1,11 @@
+name: 国内直连（mingforge）
+desc: 中国大陆域名/IP 全集，国内站点走直连不绕代理。约12.3万条，SR/Surge/圈X 为全量，Loon/Stash 为精简版。 规则源 mingforge/ios-rules，每日自动更新。
+rule-providers:
+  mf-chinamax:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Stash/ChinaMax/ChinaMax.yaml
+    interval: 86400
+rules:
+  - RULE-SET,mf-chinamax,DIRECT

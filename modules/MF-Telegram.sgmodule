@@ -1,0 +1,8 @@
+#!name=Telegram分流（mingforge）
+#!desc=Telegram 域名与 IP 段走代理。 规则源 mingforge/ios-rules，每日自动更新。
+#!author=Lucky（规则源 mingforge）
+#!date=2026-12-28
+#!url=https://445569.pages.dev/https://raw.githubusercontent.com/xcm912/muse-shadowrocket/main/modules/MF-Telegram.sgmodule
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Shadowrocket/Telegram/Telegram.list,PROXY

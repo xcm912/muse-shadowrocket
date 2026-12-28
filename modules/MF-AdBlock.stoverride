@@ -1,0 +1,11 @@
+name: 去广告域名集（mingforge）
+desc: mingforge 合并 anti-AD/ACL4SSR/Cats-Team 的去广告域名集，约11.3万条，比29万条的修复版轻。只装一个分流去广告，别和修复版叠加。 规则源 mingforge/ios-rules，每日自动更新。
+rule-providers:
+  mf-adblock:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Stash/AdBlock.yaml
+    interval: 86400
+rules:
+  - RULE-SET,mf-adblock,REJECT
