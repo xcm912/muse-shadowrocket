@@ -28,8 +28,14 @@
 - 全部为分流规则，不需要 MITM。
 - ChinaMax / Privacy / GlobalMedia：小火箭、Surge、圈X 为全量（RULE-SET+DOMAIN-SET）；Loon、Stash 上游只有精简版，覆盖较少。
 - PROXY 策略走你配置里的代理策略组；DIRECT/REJECT 为内置策略。
-- 包装模块头部 `#!url=` 走 445569 代理更新；规则集本体引用 mingforge 上游 raw 链接，每日跟随更新。
+- 包装模块头部 `#!url=` 走 ddgit 代理更新；规则集本体引用 mingforge 上游 raw 链接，每日跟随更新。
 - 验证：2026-12-28 逐条验证 12 条 × 五客户端上游链接全部 200、格式抽查正常；真机效果待 Jason 实测。
 
 ## 持续关注
 Jason 2026-12-28 要求长期关注此站：有更新/新增好规则及时更新或加入本站。已设每周自动检查（对比 index.json 计数与新增服务），有值得收录的新增再上架并通知。
+
+## 叮咚买菜净化（2026-12-28 应 Jason 实测反馈加入）
+
+- 来源：fmz200/wool_scripts（奶思），经 mingforge 同步，文件日期 2026-11-11；五客户端版在 mingforge `rewrite/` 目录，圈X 为 snippet 重写。
+- 内容：开屏广告 `maicai.api.ddxq.mobi/advert/`、首页弹窗 `getHomeAdPop`、VIP 弹窗/我的页 VIP 栏、首页悬浮窗、购物车 VIP 引导、订单推荐拦截，另拦 3 个追踪域名；含脚本净化（ddxq.js），需 MITM（maicai/gw/user.api.ddxq.mobi）。
+- 注意：作者注明某些 App 要清缓存或重装拦截才生效；Jason 真机效果待确认。背景：去广告 Lite 上游 2025-07 停更，单用拦不住叮咚广告。
