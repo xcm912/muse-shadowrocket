@@ -179,3 +179,11 @@ Google 搜索关键词多重跳转，纯 302 重写无脚本。
 - Quantumult X：https://yfamilys.com/rewrite/tpp.conf
 - Surge：https://yfamilys.com/module/tpp.module
 - Stash：https://yfamilys.com/stoverride/tpp.stoverride
+
+## 哔哩哔哩增强 bilibiliEx（2026-12-29 Jason 推荐收录）
+
+- 来源：nekosayax/bilibiliEx（AGPL-3.0），轻量化 B 站增强，2026-12-29 仍在更新；致谢 Biliverse、kokoryh。
+- 功能：去开屏/信息流/播放页/评论区广告，精简推广与活动入口，首页/搜索/关注/我的页/底栏可自定义，直播强制最高画质，后台播放限制去除，CDN 优化（PCDN/MCDN 转正常 CDN、屏蔽 P2P），解锁付费个性装扮；App 内「我的→bilibiliEx」可调开关。
+- 客户端：官方仅 Surge（.sgmodule）、Loon（.lpx）、Egern（.yaml）；无小火箭/圈X/Stash 官方版，Surge 版含 Map Local、Body Rewrite jq 与模块参数，小火箭兼容性未验证，故卡片只挂 Surge/Loon。小火箭用户用既有「哔哩哔哩去广告」（biliad）。
+- 信任/MITM：需 MITM 解密 B 站 api/grpc 域名，远程脚本（作者仓库 scripts/）处理接口响应，能看到解密后的 B 站接口数据；不信任勿装。勿与 biliad 同时启用。
+- 验证：链接与脚本引用 2026-12-29 核对存活；真机效果待 Jason 确认。
