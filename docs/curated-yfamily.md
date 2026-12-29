@@ -187,3 +187,4 @@ Google 搜索关键词多重跳转，纯 302 重写无脚本。
 - 客户端：官方仅 Surge（.sgmodule）、Loon（.lpx）、Egern（.yaml）；无小火箭/圈X/Stash 官方版，Surge 版含 Map Local、Body Rewrite jq 与模块参数，小火箭兼容性未验证，故卡片只挂 Surge/Loon。小火箭用户用既有「哔哩哔哩去广告」（biliad）。
 - 信任/MITM：需 MITM 解密 B 站 api/grpc 域名，远程脚本（作者仓库 scripts/）处理接口响应，能看到解密后的 B 站接口数据；不信任勿装。勿与 biliad 同时启用。
 - 验证：链接与脚本引用 2026-12-29 核对存活；真机效果待 Jason 确认。
+- 小火箭适配版（2026-12-29 应 Jason 要求）：`modules/bilibiliEx.sgmodule`，上游 22 条脚本原样引用（参数按官方默认烘焙），Surge 专有 Map Local 与 Body Rewrite(jq) 用本站适配脚本 `modules/scripts/bilibiliEx-sr.js` 等价实现，DEST-PORT 改 REJECT，MITM 主机名加 %APPEND%。语法已核对，脚本逻辑未真机验证，待 Jason 实测开屏/信息流/播放页与「我的→bilibiliEx」设置页。
